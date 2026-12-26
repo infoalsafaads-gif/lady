@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="color-scheme" content="light">
+  <meta charset="utf-8"><meta name="color-scheme" content="light dark"><script src="theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ليدي للهدايا والطباعة المخصصة — ألبومات صور، تخرج، توزيعات، هدايا وتصاميم حسب الطلب.">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="backend.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="assistant.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalog">انتقلي للمنتجات</a>
@@ -20,7 +21,7 @@
     <div class="nav container">
       <a class="logo" href="#home" aria-label="ليدي الرئيسية"><span>Lady<span class="logo-dot">.</span></span><small>ليدي للهدايا والطباعة</small></a>
       <nav class="navlinks" aria-label="التنقل"><a href="#home">الرئيسية</a><a href="#catalog">تسوّقي</a><a href="#custom">حسب الطلب</a><a href="#contact">تواصلي معنا</a></nav>
-      <div class="nav-actions">
+      <div class="nav-actions"><button class="icon-btn theme-toggle" data-theme-toggle aria-label="تبديل الإضاءة" title="تبديل الإضاءة">☾</button><a class="wa-header" href="https://wa.me/972592400683" target="_blank" rel="noopener" aria-label="تواصلي معنا عبر واتساب"><span data-icon="chat"></span><span>واتساب</span></a>
         <button class="icon-btn" id="searchBtn" aria-label="بحث" title="بحث"><span data-icon="search"></span></button>
         <button class="icon-btn" id="favBtn" aria-label="المفضلة" title="المفضلة"><span data-icon="heart"></span><span class="count" id="favCount" hidden>0</span></button>
         <button class="icon-btn bag-btn" id="bagBtn" aria-label="حقيبة الطلبات" title="حقيبة الطلبات"><span data-icon="bag"></span><span class="count" id="bagCount" hidden>0</span></button>
@@ -66,10 +67,12 @@
     <div class="container footer-grid"><div><a class="logo footer-logo" href="#home"><span>Lady<span class="logo-dot">.</span></span><small>ليدي للهدايا والطباعة</small></a><p>هدايا وذكريات مصنوعة بعناية،<br>بتفاصيل تعبّر عنكِ.</p></div><div><h3>المتجر</h3><a href="#catalog">جميع الخدمات</a><a href="#custom">تصميم حسب الطلب</a><button class="text-button" id="footerCart">حقيبة الطلبات</button></div><div><h3>تواصلي معنا</h3><p>ليدي للهدايا والطباعة</p><a href="https://wa.me/972592400683" target="_blank" rel="noopener"><span data-icon="chat"></span> واتساب <bdi>+972 59 240 0683</bdi></a><a href="tel:+972594404798"><span data-icon="phone"></span> <bdi>+972 59 440 4798</bdi></a></div></div>
     <div class="container footer-bottom">© <span id="year"></span> Lady — جميع الحقوق محفوظة. <a href="admin.html">إدارة المتجر</a></div>
   </footer>
-  <a class="float-chat" href="https://wa.me/972592400683" target="_blank" rel="noopener" aria-label="تواصلي عبر واتساب"><span data-icon="chat"></span></a>
+  <a class="float-chat" href="https://wa.me/972592400683" target="_blank" rel="noopener" aria-label="تواصلي عبر واتساب"><span data-icon="chat"></span><span class="float-label">تواصلي واتساب</span></a>
   <dialog id="detailDialog" class="modal"><button class="icon-btn close" data-close="detailDialog" aria-label="إغلاق"><span data-icon="x"></span></button><div id="detailBody"></div></dialog>
-  <dialog id="bagDialog" class="drawer"><div class="drawer-head"><div><span class="eyebrow">طلباتكِ الخاصة</span><h2>حقيبة الطلبات</h2></div><button class="icon-btn" data-close="bagDialog" aria-label="إغلاق"><span data-icon="x"></span></button></div><div id="bagItems" class="bag-items"></div><div id="checkout" class="checkout" hidden><form id="orderForm"><h3>تفاصيل التواصل</h3><label>الاسم (اختياري)<input name="name" autocomplete="given-name" placeholder="اسمك"></label><label>المدينة (اختياري)<input name="city" autocomplete="address-level2" placeholder="المدينة أو المنطقة"></label><label>الموعد المطلوب (اختياري)<input name="date" type="date"></label><label>ملاحظات إضافية<textarea name="notes" rows="2" placeholder="أي تفاصيل إضافية..."></textarea></label><p class="small-note">سيتم حفظ تفاصيل طلبك لدى ليدي، ثم تأكيد السعر والتسليم عبر واتساب. لا يوجد دفع إلكتروني في الموقع.</p><button type="submit" class="btn primary full">إرسال الطلب عبر واتساب <span data-icon="chat"></span></button></form></div></dialog>
-  <dialog id="customDialog" class="modal custom-modal"><button class="icon-btn close" data-close="customDialog" aria-label="إغلاق"><span data-icon="x"></span></button><form id="customForm"><span class="eyebrow">نسعد بأفكاركِ</span><h2>صمّمي هديتك الخاصة</h2><label>ما المناسبة؟<select name="occasion"><option>تخرج</option><option>عيد ميلاد</option><option>نجاح</option><option>هدية شخصية</option><option>مشروع مدرسي</option><option>أخرى</option></select></label><label>وصف فكرتك<textarea name="idea" required rows="5" placeholder="اكتبي نوع الهدية، الألوان، الاسم، والكمية المطلوبة..."></textarea></label><button class="btn primary full" type="submit">أرسلي فكرتك على واتساب <span data-icon="chat"></span></button></form></dialog>
+  <dialog id="bagDialog" class="drawer"><div class="drawer-head"><div><span class="eyebrow">طلباتكِ الخاصة</span><h2>حقيبة الطلبات</h2></div><button class="icon-btn" data-close="bagDialog" aria-label="إغلاق"><span data-icon="x"></span></button></div><div id="bagItems" class="bag-items"></div><div id="checkout" class="checkout" hidden><form id="orderForm"><h3>تفاصيل التواصل</h3><label>الاسم (اختياري)<input name="name" autocomplete="given-name" placeholder="اسمك"></label><label>المدينة (اختياري)<input name="city" autocomplete="address-level2" placeholder="المدينة أو المنطقة"></label><label>الموعد المطلوب (اختياري)<input name="date" type="date"></label><label>ملاحظات إضافية<textarea name="notes" rows="2" placeholder="أي تفاصيل إضافية..."></textarea></label><p class="small-note">سيتم فتح محادثة ليدي على واتساب مع تفاصيل طلبك وروابط صور المنتجات. اضغطي إرسال داخل واتساب. لا تُحفظ الطلبات داخل الموقع.</p><button type="submit" class="btn wa-send full">إرسال الطلب مباشرة على واتساب <span data-icon="chat"></span></button><button type="button" id="sharePhotos" class="btn outline full" hidden>مشاركة الصور والنص عبر واتساب</button><p class="small-note share-note">لإرسال الصور كمرفقات من هاتفك، استخدمي خيار المشاركة واختاري واتساب ثم محادثة ليدي.</p></form></div></dialog>
+  <dialog id="customDialog" class="modal custom-modal"><button class="icon-btn close" data-close="customDialog" aria-label="إغلاق"><span data-icon="x"></span></button><form id="customForm"><span class="eyebrow">نسعد بأفكاركِ</span><h2>صمّمي هديتك الخاصة</h2><label>ما المناسبة؟<select name="occasion"><option>تخرج</option><option>عيد ميلاد</option><option>نجاح</option><option>هدية شخصية</option><option>مشروع مدرسي</option><option>أخرى</option></select></label><label>وصف فكرتك<textarea name="idea" required rows="5" placeholder="اكتبي نوع الهدية، الألوان، الاسم، والكمية المطلوبة..."></textarea></label><button class="btn wa-send full" type="submit">أرسلي فكرتك على واتساب <span data-icon="chat"></span></button></form></dialog>
+  <button id="assistantToggle" class="assistant-toggle" aria-expanded="false" aria-controls="assistantPanel"><span>✦</span> مساعد ليدي</button>
+  <section id="assistantPanel" class="assistant-panel" aria-label="مساعد ليدي" hidden><div class="assistant-head"><div><strong>مساعد ليدي</strong><small>مساعدة فورية مجانية</small></div><button id="assistantClose" aria-label="إغلاق المساعد">×</button></div><div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite"></div><div class="assistant-quick"><button data-assist="هدايا تخرج">هدايا تخرج</button><button data-assist="هدايا عيد ميلاد">عيد ميلاد</button><button data-assist="كيف أطلب؟">كيف أطلب؟</button><button data-assist="الأسعار">الأسعار</button></div><form id="assistantForm" class="assistant-form"><input id="assistantInput" maxlength="250" required placeholder="اكتبي شو بدك..." aria-label="رسالتك للمساعد"><button type="submit" aria-label="إرسال الرسالة">إرسال</button></form></section>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
