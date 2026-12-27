@@ -12,6 +12,7 @@ async function api(path,options={},token) {
 }
 const LadyAPI={
  catalog:()=>api('/rest/v1/lady_products?select=*&active=eq.true&order=sort_order.asc,name.asc'),
+ signup:(email,password,name)=>api('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:JSON.stringify({email,password,data:{name}})}),
  login:(email,password)=>api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})}),
  refresh:refresh_token=>api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token})}),
  me:t=>api('/auth/v1/user',{},t),
